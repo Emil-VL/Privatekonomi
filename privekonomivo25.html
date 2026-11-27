@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Din ekonomiska framtid – Samhällskunskap 1a1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --petrol-dark: #093a47;
+      --petrol: #0e6073;
+      --petrol-light: #e6f3f6;
+      --amber: #f59e0b;
+      --amber-dark: #b45309;
+      --amber-light: #fef3c7;
+      --teal: #14b8a6;
+      --teal-dark: #0f766e;
+      --coral: #f43f5e;
+      --coral-light: #ffe4e6;
+      --cream: #fdfbf7;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top right, #e6f3f6 0%, #fdfbf7 45%, #fef3c7 100%);
+      color: #1e293b;
+      min-height: 100vh;
+    }
+
+    /* Anpassade reglage (sliders) med mjuka runda former */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+      transition: background 0.2s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--petrol);
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(14, 96, 115, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: var(--petrol-dark);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--petrol);
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(14, 96, 115, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .slider-amber::-webkit-slider-thumb {
+      background: var(--amber-dark) !important;
+      box-shadow: 0 3px 8px rgba(180, 83, 9, 0.35) !important;
+    }
+
+    .slider-teal::-webkit-slider-thumb {
+      background: var(--teal-dark) !important;
+      box-shadow: 0 3px 8px rgba(15, 118, 110, 0.35) !important;
+    }
+
+    /* Dölj standardpilar på sifferrutor för en renare design */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+
+    /* Mjuka animationer */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-enter {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .pulse-soft {
+      animation: pulseSoft 2.5s infinite ease-in-out;
+    }
+
+    /* Utskriftsanpassning för inlämning till lärare */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      textarea {
+        border: 1px solid #94a3b8 !important;
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+  <!-- Toppmeny / Statusbar (visas under spelets gång) -->
+  <header id="hud-bar" class="hidden sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-[#0e6073] text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          💰
+        </div>
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[#0e6073]">Samhällskunskap 1a1</div>
+          <div id="hud-player-name" class="text-sm font-bold text-slate-800">Spelare</div>
+        </div>
+      </div>
+
+      <!-- Statusbrickor -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div class="bg-[#e6f3f6] border border-[#b8dce4] px-3.5 py-1.5 rounded-2xl flex items-center gap-2">
+          <span class="text-base">🏦</span>
+          <div>
+            <div class="text-[10px] font-bold uppercase text-[#0e6073] leading-none">Sparkonto</div>
+            <div id="hud-savings" class="text-sm font-extrabold text-[#093a47]">15 000 kr</div>
+          </div>
+        </div>
+
+        <div id="hud-debt-badge" class="bg-slate-100 border border-slate-200 px-3.5 py-1.5 rounded-2xl flex items-center gap-2 transition-colors">
+          <span class="text-base">💳</span>
+          <div>
+            <div class="text-[10px] font-bold uppercase text-slate-500 leading-none">Skulder</div>
+            <div id="hud-debt" class="text-sm font-extrabold text-slate-700">0 kr</div>
+          </div>
+        </div>
+
+        <div class="bg-[#fef3c7] border border-[#fde68a] px-3.5 py-1.5 rounded-2xl flex items-center gap-2">
+          <span class="text-base">🎓</span>
+          <div>
+            <div class="text-[10px] font-bold uppercase text-[#b45309] leading-none">Kunskapspoäng</div>
+            <div id="hud-score" class="text-sm font-extrabold text-[#92400e]">0 / 100 p</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Förloppsindikator -->
+    <div class="w-full bg-slate-100 h-1.5">
+      <div id="hud-progress" class="bg-gradient-to-r from-[#0e6073] via-[#14b8a6] to-[#f59e0b] h-1.5 transition-all duration-500" style="width: 15%"></div>
+    </div>
+  </header>
+
+  <!-- Huvudbehållare -->
+  <main class="max-w-5xl mx-auto px-4 py-6 sm:py-10">
+
+    <!-- ==================== SKÄRM 0: STARTSKÄRM ==================== -->
+    <section id="screen-start" class="animate-enter">
+      <div class="bg-white rounded-[2rem] shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+        <!-- Toppbanner -->
+        <div class="bg-gradient-to-r from-[#093a47] via-[#0e6073] to-[#0f766e] p-6 sm:p-10 text-white relative overflow-hidden">
+          <div class="absolute -right-10 -top-10 w-48 h-48 rounded-full bg-white/10 blur-xl"></div>
+          <div class="absolute right-20 -bottom-12 w-36 h-36 rounded-full bg-[#f59e0b]/25 blur-lg"></div>
+
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-amber-200 mb-4">
+            <span>🎮 Interaktivt läromedel</span>
+            <span>•</span>
+            <span>Samhällskunskap 1a1</span>
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-3">
+            Din ekonomiska framtid
+          </h1>
+          <p class="text-base sm:text-lg text-teal-100 max-w-2xl leading-relaxed">
+            Kan du få lönen att räcka till både hyra, mat, sparande och oväntade kriser utan att fastna i dyra kreditfällor? Testa dina kunskaper i privatekonomi och konsumenträtt!
+          </p>
+        </div>
+
+        <!-- Innehåll -->
+        <div class="p-6 sm:p-10 space-y-8">
+          <!-- Scenario-beskrivning -->
+          <div class="bg-[#fffbeb] border-2 border-[#fde68a] rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row gap-5 items-start">
+            <div class="w-14 h-14 rounded-2xl bg-[#f59e0b] text-white flex items-center justify-center text-3xl shrink-0 shadow-md shadow-amber-200">
+              🔑
+            </div>
+            <div>
+              <h2 class="text-lg sm:text-xl font-extrabold text-[#92400e] mb-1">
+                Ditt scenario: Första egna lägenheten!
+              </h2>
+              <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                Du är <strong>20 år</strong>, har nyss tagit studenten och fått ditt första heltidsjobb. Nu flyttar du hemifrån till en egen <strong>1:a på 32 kvm</strong>. Ditt uppdrag är att planera en hållbar månadsbudget och klara dig igenom tre händelserika månader.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4 Startförutsättningar -->
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 mb-3">Dina startförutsättningar</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="bg-[#e6f3f6] border border-[#b8dce4] rounded-3xl p-4">
+                <div class="text-2xl mb-1">💵</div>
+                <div class="text-xs font-bold uppercase text-[#0e6073]">Lön efter skatt</div>
+                <div class="text-xl font-extrabold text-[#093a47]">20 800 kr/mån</div>
+                <div class="text-xs text-slate-600 mt-0.5">(26 500 kr före skatt)</div>
+              </div>
+
+              <div class="bg-[#fef3c7] border border-[#fde68a] rounded-3xl p-4">
+                <div class="text-2xl mb-1">🏠</div>
+                <div class="text-xs font-bold uppercase text-[#b45309]">Hyra (1 rok, 32 kvm)</div>
+                <div class="text-xl font-extrabold text-[#78350f]">6 800 kr/mån</div>
+                <div class="text-xs text-slate-600 mt-0.5">Värme & vatten ingår (ej el)</div>
+              </div>
+
+              <div class="bg-teal-50 border border-teal-200 rounded-3xl p-4">
+                <div class="text-2xl mb-1">🏦</div>
+                <div class="text-xs font-bold uppercase text-teal-700">Startkapital</div>
+                <div class="text-xl font-extrabold text-teal-950">15 000 kr</div>
+                <div class="text-xs text-slate-600 mt-0.5">På ett befintligt sparkonto</div>
+              </div>
+
+              <div class="bg-rose-50 border border-rose-200 rounded-3xl p-4">
+                <div class="text-2xl mb-1">✨</div>
+                <div class="text-xs font-bold uppercase text-rose-700">Skulder</div>
+                <div class="text-xl font-extrabold text-rose-950">0 kr</div>
+                <div class="text-xs text-slate-600 mt-0.5">Helt skuldfri vid start</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Namninmatning & Startknapp -->
+          <div class="bg-slate-50 border border-slate-200/80 rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-4">
+            <div class="flex-1">
+              <label for="player-name-input" class="block text-sm font-bold text-slate-700 mb-1.5">
+                Ditt för- och efternamn (visas på ditt diplom & utskrift till läraren):
+              </label>
+              <input
+                type="text"
+                id="player-name-input"
+                placeholder="T.ex. Alex Andersson, SA24A"
+                class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 bg-white text-slate-900 font-semibold focus:border-[#0e6073] focus:outline-none transition-colors"
+              >
+              <p id="name-error" class="hidden text-xs font-bold text-rose-600 mt-1.5">
+                ⚠️ Skriv in ditt namn eller klass innan du startar spelet!
+              </p>
+            </div>
+            <button
+              onclick="startGame()"
+              class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-[#f59e0b] to-[#d97706] hover:from-[#d97706] hover:to-[#b45309] text-white font-extrabold text-base shadow-lg shadow-amber-500/30 transition-all transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer shrink-0"
+            >
+              Starta utmaningen →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SKÄRM 1: BYGG DIN MÅNADSBUDGET ==================== -->
+    <section id="screen-budget" class="hidden animate-enter space-y-6">
+      <div class="bg-white rounded-[2rem] shadow-lg shadow-slate-200/50 border border-slate-100 p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#e6f3f6] text-[#0e6073] text-xs font-extrabold uppercase tracking-wider mb-2">
+              Steg 1 av 4 • Planering
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#093a47]">Bygg din månadsbudget</h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">
+              Fördela din nettolön på <strong>20 800 kr</strong> mellan fasta kostnader, rörliga kostnader och sparande.
+            </p>
+          </div>
+
+          <!-- Realtidsmätare för kvarvarande pengar -->
+          <div id="remaining-box" class="px-5 py-3.5 rounded-3xl border-2 transition-all bg-[#e6f3f6] border-[#0e6073] text-right">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Kvar att fördela</div>
+            <div id="remaining-amount" class="text-2xl sm:text-3xl font-extrabold text-[#093a47]">0 kr</div>
+            <div id="remaining-status" class="text-xs font-bold text-[#0e6073]">Perfekt balanserat!</div>
+          </div>
+        </div>
+
+        <!-- Visuell fördelningsstapel -->
+        <div class="mb-6 bg-slate-50 p-4 rounded-3xl border border-slate-200/80">
+          <div class="flex justify-between text-xs font-bold text-slate-600 mb-2">
+            <span>Fördelning av 20 800 kr</span>
+            <span id="bar-summary-text">Fasta: 0% • Rörliga: 0% • Sparande: 0%</span>
+          </div>
+          <div class="w-full h-5 bg-slate-200 rounded-full overflow-hidden flex p-0.5 gap-0.5">
+            <div id="bar-fixed" class="bg-[#0e6073] h-full rounded-l-full transition-all duration-300" style="width: 45%" title="Fasta kostnader"></div>
+            <div id="bar-variable" class="bg-[#f59e0b] h-full transition-all duration-300" style="width: 35%" title="Rörliga kostnader"></div>
+            <div id="bar-savings" class="bg-[#14b8a6] h-full rounded-r-full transition-all duration-300" style="width: 20%" title="Månadssparande"></div>
+          </div>
+          <div class="flex flex-wrap gap-4 mt-2.5 text-xs font-semibold text-slate-600">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#0e6073]"></span> Fasta kostnader</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#f59e0b]"></span> Rörliga kostnader</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-[#14b8a6]"></span> Månadssparande</span>
+          </div>
+        </div>
+
+        <!-- Ekonomicoachens feedbackruta -->
+        <div id="coach-box" class="mb-6 rounded-3xl p-4 sm:p-5 border-2 bg-teal-50/80 border-teal-200 flex items-start gap-3.5 transition-all">
+          <div class="w-11 h-11 rounded-2xl bg-[#0e6073] text-white flex items-center justify-center text-xl shrink-0 shadow-sm">
+            🦉
+          </div>
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#0e6073]">Ekonomicoachen tipsar</div>
+            <p id="coach-message" class="text-sm text-slate-700 font-medium mt-0.5 leading-relaxed">
+              Dra i reglagen nedan för att anpassa dina utgifter. Kom ihåg att Konsumentverket rekommenderar cirka 3 000–3 800 kr/mån för mat för en ung vuxen!
+            </p>
+          </div>
+        </div>
+
+        <!-- Budgetkategorier i två kolumner -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          
+          <!-- Kolumn 1: Fasta kostnader (bundna av avtal & abonnemang) -->
+          <div class="bg-[#f4f9fa] border border-[#cce3e8] rounded-3xl p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#cce3e8] pb-3">
+              <h3 class="text-lg font-extrabold text-[#093a47] flex items-center gap-2">
+                <span>🔒</span> Fasta kostnader
+              </h3>
+              <span id="fixed-total-label" class="text-sm font-extrabold text-[#0e6073] bg-white px-3 py-1 rounded-full border border-[#cce3e8]">
+                8 350 kr
+              </span>
+            </div>
+
+            <!-- Pedagogisk förklaring kring fasta avtal -->
+            <div class="bg-[#e6f3f6]/90 border border-[#b8dce4] rounded-2xl p-3 text-xs text-[#093a47] leading-relaxed">
+              <strong>Varför går dessa inte att dra ner till 0 kr?</strong> Fasta kostnader är bundna av <em>avtal och abonnemang</em> med uppsägningstid. På kort sikt kan du bara välja mellan olika avtalsnivåer, inte trolla bort kostnaden.
+            </div>
+
+            <!-- Hyra (Låst) -->
+            <div class="bg-white/90 p-3.5 rounded-2xl border border-slate-200/80">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-sm font-bold text-slate-800">🏠 Hyra (1 rok, 32 kvm)</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Fast avtal</span>
+              </div>
+              <div class="flex justify-between items-center mt-1.5">
+                <span class="text-xs text-slate-500">Värme & vatten ingår. Går inte att ändra på kort sikt.</span>
+                <span class="text-sm font-extrabold text-[#093a47] shrink-0 ml-2">6 800 kr</span>
+              </div>
+            </div>
+
+            <!-- Hushållsel (Fast grundavtal) -->
+            <div class="bg-white/90 p-3.5 rounded-2xl border border-slate-200/80">
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-sm font-bold text-slate-800">⚡ Hushållsel & nätavgift</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">Fast avtal</span>
+              </div>
+              <div class="flex justify-between items-center mt-1.5">
+                <span class="text-xs text-slate-500">Elnätsavgift + normal förbrukning i en 1:a.</span>
+                <span class="text-sm font-extrabold text-[#093a47] shrink-0 ml-2">350 kr</span>
+              </div>
+            </div>
+
+            <!-- Hemförsäkring (Välj avtalsnivå) -->
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80">
+              <div class="flex justify-between items-center mb-2">
+                <label class="text-sm font-bold text-slate-800">🛡️ Hemförsäkring (Avtalsnivå)</label>
+                <span id="val-insurance" class="text-sm font-extrabold text-[#0e6073]">150 kr</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2" id="group-insurance">
+                <button type="button" onclick="setFixedChoice('insurance', 150)" data-val="150" class="fixed-choice-btn p-2 rounded-xl border-2 border-[#0e6073] bg-[#e6f3f6] text-left cursor-pointer transition-all">
+                  <div class="text-xs font-extrabold text-[#093a47]">Bas (150 kr)</div>
+                  <div class="text-[11px] text-slate-600">Grundskydd för 1:a</div>
+                </button>
+                <button type="button" onclick="setFixedChoice('insurance', 250)" data-val="250" class="fixed-choice-btn p-2 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-white text-left cursor-pointer transition-all">
+                  <div class="text-xs font-extrabold text-slate-800">Plus + Allrisk (250 kr)</div>
+                  <div class="text-[11px] text-slate-500">Inkl. drulleförsäkring</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bredband & Mobilabonnemang (Välj avtalsnivå) -->
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80">
+              <div class="flex justify-between items-center mb-2">
+                <label class="text-sm font-bold text-slate-800">📱 Bredband & Mobilabonnemang</label>
+                <span id="val-telecom" class="text-sm font-extrabold text-[#0e6073]">450 kr</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2" id="group-telecom">
+                <button type="button" onclick="setFixedChoice('telecom', 450)" data-val="450" class="fixed-choice-btn p-2 rounded-xl border-2 border-[#0e6073] bg-[#e6f3f6] text-left cursor-pointer transition-all">
+                  <div class="text-xs font-extrabold text-[#093a47]">Bas (450 kr)</div>
+                  <div class="text-[10px] text-slate-600">100 Mbit + 15 GB</div>
+                </button>
+                <button type="button" onclick="setFixedChoice('telecom', 650)" data-val="650" class="fixed-choice-btn p-2 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-white text-left cursor-pointer transition-all">
+                  <div class="text-xs font-extrabold text-slate-800">Mellan (650 kr)</div>
+                  <div class="text-[10px] text-slate-500">250 Mbit + Fri surf</div>
+                </button>
+                <button type="button" onclick="setFixedChoice('telecom', 950)" data-val="950" class="fixed-choice-btn p-2 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-white text-left cursor-pointer transition-all">
+                  <div class="text-xs font-extrabold text-slate-800">Max (950 kr)</div>
+                  <div class="text-[10px] text-slate-500">Inkl. mobil på avbet.</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Kollektivtrafik / Resor (Välj avtalsnivå) -->
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80">
+              <div class="flex justify-between items-center mb-2">
+                <label class="text-sm font-bold text-slate-800">🚌 Kollektivtrafik / Pendling</label>
+                <span id="val-transport" class="text-sm font-extrabold text-[#0e6073]">600 kr</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2" id="group-transport">
+                <button type="button" onclick="setFixedChoice('transport', 300)" data-val="300" class="fixed-choice-btn p-2 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-white text-left cursor-pointer transition-all">
+                  <div class="text-xs font-extrabold text-slate-800">Enkelbiljetter (300 kr)</div>
+                  <div class="text-[10px] text-slate-500">Cyklar mest</div>
+                </button>
+                <button type="button" onclick="setFixedChoice('transport', 600)" data-val="600" class="fixed-choice-btn p-2 rounded-xl border-2 border-[#0e6073] bg-[#e6f3f6] text-left cursor-pointer transition-all">
+                  <div class="text-xs font-extrabold text-[#093a47]">Periodkort (600 kr)</div>
+                  <div class="text-[10px] text-slate-600">Lokaltrafik 30 dgr</div>
+                </button>
+                <button type="button" onclick="setFixedChoice('transport', 1050)" data-val="1050" class="fixed-choice-btn p-2 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-white text-left cursor-pointer transition-all">
+                  <div class="text-xs font-extrabold text-slate-800">Regionkort (1 050 kr)</div>
+                  <div class="text-[10px] text-slate-500">Pendlar till jobbet</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolumn 2: Rörliga kostnader & Sparande (exakt inmatning + reglage) -->
+            <!-- Rörliga kostnader -->
+            <div class="bg-[#fffbeb] border border-[#fde68a] rounded-3xl p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-[#fde68a] pb-3">
+                <h3 class="text-lg font-extrabold text-[#92400e] flex items-center gap-2">
+                  <span>🛒</span> Rörliga kostnader
+                </h3>
+                <span id="variable-total-label" class="text-sm font-extrabold text-[#b45309] bg-white px-3 py-1 rounded-full border border-[#fde68a]">
+                  0 kr
+                </span>
+              </div>
+
+              <!-- Mat & dagligvaror -->
+              <div class="bg-white p-3.5 rounded-2xl border border-amber-200/70">
+                <div class="flex justify-between items-center gap-2 mb-2">
+                  <label for="slider-food" class="text-sm font-bold text-slate-800">🥗 Mat & dagligvaror</label>
+                  <div class="flex items-center gap-1 bg-amber-50 border border-amber-300 rounded-xl px-2.5 py-1">
+                    <input
+                      type="number"
+                      id="num-food"
+                      min="0"
+                      max="6000"
+                      step="10"
+                      value="0"
+                      oninput="syncBudgetInput('food', 'num')"
+                      class="w-16 text-right text-sm font-extrabold text-[#b45309] bg-transparent focus:outline-none"
+                    >
+                    <span class="text-xs font-bold text-[#b45309]">kr</span>
+                  </div>
+                </div>
+                <input type="range" class="slider-amber" id="slider-food" min="0" max="6000" step="10" value="0" oninput="syncBudgetInput('food', 'slider')">
+                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                  <span>0 kr</span>
+                  <span>Riktvärde: 3 200–3 800 kr</span>
+                  <span>6 000 kr</span>
+                </div>
+              </div>
+
+              <!-- Kläder, skor & hygien -->
+              <div class="bg-white p-3.5 rounded-2xl border border-amber-200/70">
+                <div class="flex justify-between items-center gap-2 mb-2">
+                  <label for="slider-clothes" class="text-sm font-bold text-slate-800">👕 Kläder & hygien</label>
+                  <div class="flex items-center gap-1 bg-amber-50 border border-amber-300 rounded-xl px-2.5 py-1">
+                    <input
+                      type="number"
+                      id="num-clothes"
+                      min="0"
+                      max="3500"
+                      step="10"
+                      value="0"
+                      oninput="syncBudgetInput('clothes', 'num')"
+                      class="w-16 text-right text-sm font-extrabold text-[#b45309] bg-transparent focus:outline-none"
+                    >
+                    <span class="text-xs font-bold text-[#b45309]">kr</span>
+                  </div>
+                </div>
+                <input type="range" class="slider-amber" id="slider-clothes" min="0" max="3500" step="10" value="0" oninput="syncBudgetInput('clothes', 'slider')">
+                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                  <span>0 kr</span>
+                  <span>Riktvärde: 1 000–1 500 kr</span>
+                  <span>3 500 kr</span>
+                </div>
+              </div>
+
+              <!-- Nöje, fritid & streaming -->
+              <div class="bg-white p-3.5 rounded-2xl border border-amber-200/70">
+                <div class="flex justify-between items-center gap-2 mb-2">
+                  <label for="slider-leisure" class="text-sm font-bold text-slate-800">🎬 Nöje, fritid & träning</label>
+                  <div class="flex items-center gap-1 bg-amber-50 border border-amber-300 rounded-xl px-2.5 py-1">
+                    <input
+                      type="number"
+                      id="num-leisure"
+                      min="0"
+                      max="5000"
+                      step="10"
+                      value="0"
+                      oninput="syncBudgetInput('leisure', 'num')"
+                      class="w-16 text-right text-sm font-extrabold text-[#b45309] bg-transparent focus:outline-none"
+                    >
+                    <span class="text-xs font-bold text-[#b45309]">kr</span>
+                  </div>
+                </div>
+                <input type="range" class="slider-amber" id="slider-leisure" min="0" max="5000" step="10" value="0" oninput="syncBudgetInput('leisure', 'slider')">
+                <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                  <span>0 kr</span>
+                  <span>Riktvärde: 1 500–2 500 kr</span>
+                  <span>5 000 kr</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Månadssparande & Val av sparform -->
+            <div class="bg-teal-50/90 border-2 border-teal-200 rounded-3xl p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-lg font-extrabold text-teal-950 flex items-center gap-2">
+                    <span>🌱</span> Månadssparande
+                  </h3>
+                  <p class="text-[11px] text-teal-700">Dra i reglaget eller skriv exakt belopp (t.ex. 5850)</p>
+                </div>
+                <div class="flex items-center gap-1 bg-white border-2 border-teal-400 rounded-2xl px-3 py-1.5 shadow-sm">
+                  <input
+                    type="number"
+                    id="num-savings"
+                    min="0"
+                    max="9000"
+                    step="10"
+                    value="5750"
+                    oninput="syncBudgetInput('savings', 'num')"
+                    class="w-20 text-right text-base font-extrabold text-teal-900 bg-transparent focus:outline-none"
+                  >
+                  <span class="text-xs font-extrabold text-teal-800">kr</span>
+                </div>
+              </div>
+
+              <div>
+                <input type="range" class="slider-teal" id="slider-savings" min="0" max="9000" step="10" value="5750" oninput="syncBudgetInput('savings', 'slider')">
+                <div class="flex justify-between text-[11px] text-teal-700 font-semibold mt-1">
+                  <span>0 kr</span>
+                  <span>Rekommenderat: minst 10% (2 080 kr)</span>
+                  <span>9 000 kr</span>
+                </div>
+              </div>
+
+              <!-- Val av sparform -->
+              <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-teal-800 mb-2">Välj sparform för ditt månadssparande:</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" id="savings-type-group">
+                  <button type="button" onclick="selectSavingsType('sparkonto')" data-type="sparkonto" class="savings-type-btn text-left p-3 rounded-2xl border-2 border-teal-600 bg-white shadow-sm cursor-pointer transition-all">
+                    <div class="text-base mb-0.5">🏦</div>
+                    <div class="text-xs font-extrabold text-slate-900">Sparkonto + ränta</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Låg risk, fria uttag, ca 3% ränta.</div>
+                  </button>
+
+                  <button type="button" onclick="selectSavingsType('fonder')" data-type="fonder" class="savings-type-btn text-left p-3 rounded-2xl border-2 border-slate-200 bg-white/70 hover:bg-white cursor-pointer transition-all">
+                    <div class="text-base mb-0.5">📈</div>
+                    <div class="text-xs font-extrabold text-slate-900">Globala indexfonder</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Medelrisk, hög avkastning på sikt.</div>
+                  </button>
+
+                  <button type="button" onclick="selectSavingsType('hogrisk')" data-type="hogrisk" class="savings-type-btn text-left p-3 rounded-2xl border-2 border-slate-200 bg-white/70 hover:bg-white cursor-pointer transition-all">
+                    <div class="text-base mb-0.5">🎢</div>
+                    <div class="text-xs font-extrabold text-slate-900">Krypto / Enskild aktie</div>
+                    <div class="text-[11px] text-slate-500 mt-0.5">Mycket hög risk, kraftiga svängningar.</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gå vidare-knapp -->
+        <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="text-sm text-slate-600">
+            <strong>Tips:</strong> Se till att "Kvar att fördela" visar <strong>0 kr</strong> innan du låser din budget.
+          </div>
+          <button
+            id="btn-lock-budget"
+            onclick="lockBudgetAndStartEvents()"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#0e6073] hover:bg-[#093a47] text-white font-extrabold text-base shadow-lg shadow-cyan-900/20 transition-all cursor-pointer"
+          >
+            Lås budget & starta Månad 1 →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SKÄRM 2: HÄNDELSEKORT (MÅNAD 1–3) ==================== -->
+    <section id="screen-events" class="hidden animate-enter">
+      <div class="bg-white rounded-[2rem] shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+        <!-- Event-header -->
+        <div id="event-banner" class="bg-gradient-to-r from-[#0e6073] to-[#0f766e] p-6 sm:p-8 text-white">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span id="event-step-badge" class="px-3.5 py-1 rounded-full bg-white/20 text-amber-200 text-xs font-extrabold uppercase tracking-wider">
+              Månad 1 av 3 • Oväntade utgifter
+            </span>
+            <span id="event-monthly-surplus" class="text-xs font-bold bg-black/20 px-3 py-1 rounded-full">
+              Ditt månadssparande: 0 kr/mån
+            </span>
+          </div>
+          <h2 id="event-title" class="text-2xl sm:text-3xl font-extrabold">Titel på händelse</h2>
+        </div>
+
+        <!-- Event-kropp -->
+        <div class="p-6 sm:p-8 space-y-6">
+          <div id="event-story" class="bg-[#fffbeb] border-2 border-[#fde68a] rounded-3xl p-5 sm:p-6 text-slate-800 text-base leading-relaxed">
+            Beskrivning av dilemmat...
+          </div>
+
+          <!-- Del-scenario (används i Månad 2 som har två konsumenträttsfall) -->
+          <div id="event-sub-header" class="hidden">
+            <span class="inline-block px-3 py-1 rounded-full bg-[#e6f3f6] text-[#0e6073] text-xs font-extrabold uppercase">
+              Fall 1 av 2
+            </span>
+          </div>
+
+          <!-- Alternativkort -->
+          <div id="event-options" class="grid grid-cols-1 gap-4">
+            <!-- Fylls i dynamiskt via JS -->
+          </div>
+
+          <!-- Återkoppling efter val -->
+          <div id="event-feedback" class="hidden rounded-3xl p-5 sm:p-6 border-2 animate-enter">
+            <div class="flex items-start gap-4">
+              <div id="feedback-icon" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 bg-white shadow-sm">
+                💡
+              </div>
+              <div class="space-y-2 flex-1">
+                <h4 id="feedback-heading" class="text-lg font-extrabold">Rubrik</h4>
+                <p id="feedback-text" class="text-sm sm:text-base leading-relaxed"></p>
+                <div id="feedback-impact" class="flex flex-wrap gap-2 pt-2"></div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex justify-end">
+              <button
+                id="btn-next-event"
+                onclick="nextEventStep()"
+                class="px-7 py-3.5 rounded-2xl bg-[#0e6073] hover:bg-[#093a47] text-white font-extrabold text-sm sm:text-base shadow-md transition-all cursor-pointer"
+              >
+                Fortsätt →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SKÄRM 3: SLUTSKÄRM & DIPLOM ==================== -->
+    <section id="screen-result" class="hidden animate-enter space-y-6">
+      <!-- Diplomkort -->
+      <div class="bg-white rounded-[2rem] shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden print-card">
+        <div class="bg-gradient-to-r from-[#093a47] via-[#0e6073] to-[#b45309] p-6 sm:p-10 text-white">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-extrabold uppercase tracking-wider mb-2">
+                Slutrapport • Samhällskunskap 1a1
+              </div>
+              <h1 id="result-profile-title" class="text-3xl sm:text-4xl font-extrabold">
+                Din ekonomiska profil
+              </h1>
+              <p id="result-player-subtitle" class="text-teal-100 text-base mt-1 font-medium">
+                Elev: Namn
+              </p>
+            </div>
+            <div id="result-grade-badge" class="bg-white text-[#093a47] px-6 py-4 rounded-3xl text-center shadow-lg">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Kunskapsnivå</div>
+              <div id="result-score-big" class="text-3xl font-extrabold text-[#0e6073]">85 / 100 p</div>
+              <div id="result-level-label" class="text-xs font-extrabold text-[#b45309] mt-0.5">Nivå A – Mycket goda kunskaper</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-8">
+          <!-- Ekonomisk status efter 3 månader -->
+          <div>
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 mb-3">Ekonomisk status efter 3 månader</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bg-[#e6f3f6] border border-[#b8dce4] rounded-3xl p-4">
+                <div class="text-xs font-bold uppercase text-[#0e6073]">Totalt på sparkonto</div>
+                <div id="res-savings" class="text-2xl font-extrabold text-[#093a47] mt-1">0 kr</div>
+                <div id="res-savings-diff" class="text-xs text-slate-600 mt-0.5">Startkapital: 15 000 kr</div>
+              </div>
+
+              <div class="bg-rose-50 border border-rose-200 rounded-3xl p-4">
+                <div class="text-xs font-bold uppercase text-rose-700">Kvarvarande skulder</div>
+                <div id="res-debt" class="text-2xl font-extrabold text-rose-950 mt-1">0 kr</div>
+                <div id="res-debt-note" class="text-xs text-slate-600 mt-0.5">Inga dyra krediter</div>
+              </div>
+
+              <div class="bg-[#fef3c7] border border-[#fde68a] rounded-3xl p-4">
+                <div class="text-xs font-bold uppercase text-[#b45309]">Vald sparform</div>
+                <div id="res-savings-type" class="text-xl font-extrabold text-[#78350f] mt-1">Sparkonto</div>
+                <div id="res-monthly-save" class="text-xs text-slate-600 mt-0.5">Månadssparande: 0 kr/mån</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sammanfattning av budget och beslut -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Din budgettabell -->
+            <div class="bg-slate-50 border border-slate-200 rounded-3xl p-5">
+              <h3 class="text-base font-extrabold text-[#093a47] mb-3 flex items-center gap-2">
+                <span>📊</span> Din månadsbudget (20 800 kr)
+              </h3>
+              <div id="res-budget-list" class="space-y-2 text-sm">
+                <!-- Fylls i av JS -->
+              </div>
+            </div>
+
+            <!-- Dina val i händelsekorten -->
+            <div class="bg-slate-50 border border-slate-200 rounded-3xl p-5">
+              <h3 class="text-base font-extrabold text-[#093a47] mb-3 flex items-center gap-2">
+                <span>🧭</span> Dina val i dilemman & konsumenträtt
+              </h3>
+              <div id="res-decisions-list" class="space-y-3 text-sm">
+                <!-- Fylls i av JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Elevens egen reflektionsruta (för bedömning i Samhällskunskap 1a1) -->
+          <div class="bg-[#fffbeb] border-2 border-[#fde68a] rounded-3xl p-5 sm:p-6 space-y-4">
+            <div>
+              <h3 class="text-lg font-extrabold text-[#92400e] flex items-center gap-2">
+                <span>✍️</span> Reflektionsuppgift (Inlämning till lärare)
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                Motivera dina val kortfattat med centrala privatekonomiska begrepp (t.ex. <em>buffert, ränta, amortering, risk/avkastning, Konsumentköplagen, Köplagen</em>).
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <div>
+                <label for="reflection-1" class="block text-xs font-extrabold text-slate-800 mb-1">
+                  1. Hur resonerade du kring din budget, din buffert och ditt val av sparform?
+                </label>
+                <textarea id="reflection-1" rows="3" placeholder="Skriv ditt svar här..." class="w-full p-3 rounded-2xl border border-amber-300 bg-white text-sm text-slate-800 focus:outline-none focus:border-[#0e6073]"></textarea>
+              </div>
+
+              <div>
+                <label for="reflection-2" class="block text-xs font-extrabold text-slate-800 mb-1">
+                  2. Vilken skillnad är det på dina rättigheter när du köper en vara av ett företag jämfört med en privatperson?
+                </label>
+                <textarea id="reflection-2" rows="3" placeholder="Skriv ditt svar här..." class="w-full p-3 rounded-2xl border border-amber-300 bg-white text-sm text-slate-800 focus:outline-none focus:border-[#0e6073]"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Knappar för utskrift eller omstart -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2 no-print">
+            <button
+              onclick="resetGame()"
+              class="px-6 py-3 rounded-2xl border-2 border-slate-300 hover:border-slate-400 text-slate-700 font-bold text-sm transition-colors cursor-pointer"
+            >
+              ↺ Spela igen från början
+            </button>
+
+            <button
+              onclick="window.print()"
+              class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-[#0e6073] to-[#0f766e] hover:from-[#093a47] hover:to-[#0e6073] text-white font-extrabold text-base shadow-lg shadow-cyan-900/20 transition-all cursor-pointer flex items-center gap-2"
+            >
+              <span>🖨️</span> Skriv ut / Spara resultat som PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== SPELETS TILLSTÅND (STATE) ====================
+    const TOTAL_INCOME = 20800;
+    const FIXED_RENT = 6800;
+    const FIXED_EL = 350;
+
+    const gameState = {
+      playerName: "",
+      savings: 15000,
+      debt: 0,
+      monthlyDebtCost: 0,
+      score: 0,
+      savingsType: "sparkonto", // 'sparkonto' | 'fonder' | 'hogrisk'
+      budget: {
+        rent: 6800,
+        el: 350,
+        insurance: 150,
+        telecom: 450,
+        transport: 600,
+        food: 0,
+        clothes: 0,
+        leisure: 0,
+        savings: 5750
+      },
+      decisions: [],
+      currentEventIndex: 0
+    };
+
+    // ==================== HÄNDELSEKORT (3 MÅNADER / 4 DILEMMAN) ====================
+    const eventsData = [
+      {
+        id: "month1_crisis",
+        badge: "Månad 1 av 3 • Oväntade utgifter!",
+        bannerGradient: "from-[#b45309] to-[#f43f5e]",
+        title: "Katastrofmåndag: Trasig mobil & akut tandvärk!",
+        story: "Typiskt! Precis när du kommit i ordning i din nya lägenhet tappar du mobilen i stengolvet så skärmen krossas helt. Samma vecka får du akut tandvärk och måste rotfylla en tand. Totalkostnad för ny mobil och tandläkare: <strong>9 000 kr</strong>. Hur löser du situationen?",
+        options: [
+          {
+            label: "Alternativ A: Använd din buffert på sparkontot (9 000 kr)",
+            desc: "Du betalar allt direkt med pengarna du redan har sparat ihop och slipper lån och ränta.",
+            apply: (state) => {
+              state.savings -= 9000;
+              state.score += 25;
+              return {
+                heading: "Klokt beslut! Bufferten räddade dig.",
+                text: "Precis det här är syftet med en buffert! Eftersom du hade 15 000 kr sparat kunde du betala de 9 000 kronorna kontant utan att betala en enda krona i ränta eller avgifter. Nu gäller det att fylla på bufferten igen med ditt månadssparande.",
+                tone: "good",
+                badges: ["-9 000 kr på sparkonto", "+0 kr i skulder", "+25 kunskapspoäng"]
+              };
+            }
+          },
+          {
+            label: "Alternativ B: Köp mobil på avbetalning & delbetala tandläkaren",
+            desc: "0 kr idag, men 550 kr/mån i 24 månader (effektiv ränta 19,5 % + aviavgifter).",
+            apply: (state) => {
+              const totalCreditCost = 13200; // 550 * 24
+              state.debt += totalCreditCost;
+              state.monthlyDebtCost += 550;
+              state.score += 10;
+              return {
+                heading: "Dyrt i längden – se upp för effektiv ränta!",
+                text: "Du slapp ta från sparkontot idag, men delbetalningen med hög effektiv ränta och aviavgifter gör att prylarna som kostade 9 000 kr i slutändan kostar dig <strong>13 200 kr</strong> (4 200 kr extra i ränta/avgifter!). Dessutom minskar ditt utrymme att spara varje månad med 550 kr.",
+                tone: "warn",
+                badges: ["+13 200 kr i skuld", "-550 kr/mån i sparutrymme", "+10 kunskapspoäng"]
+              };
+            }
+          },
+          {
+            label: "Alternativ C: Ta ett snabblån (SMS-lån) på 9 000 kr",
+            desc: "Pengarna på kontot direkt! Effektiv ränta 39 % + uppläggningsavgift.",
+            apply: (state) => {
+              const totalLoanCost = 16500;
+              state.debt += totalLoanCost;
+              state.monthlyDebtCost += 900;
+              state.score += 0;
+              return {
+                heading: "Varning! Du hamnade i en klassisk kreditfälla.",
+                text: "Snabblån (högkostnadskrediter) har extremt hög effektiv ränta och höga avgifter. Istället för att använda ditt befintliga sparande har du nu dragit på dig en skuld på <strong>16 500 kr</strong> – nästan dubbelt så mycket som utgiften var från början!",
+                tone: "bad",
+                badges: ["+16 500 kr i skuld", "-900 kr/mån i sparutrymme", "0 kunskapspoäng"]
+              };
+            }
+          }
+        ]
+      },
+      {
+        id: "month2_consumer1",
+        badge: "Månad 2 av 3 • Konsumenträtt (Fall 1 av 2)",
+        bannerGradient: "from-[#0e6073] to-[#0284c7]",
+        title: "Tvättmaskinen från Blocket slutar fungera!",
+        story: "När du flyttade in köpte du en begagnad tvättmaskin för <strong>2 500 kr av en privatperson</strong> på Blocket. Efter tre månader slutar centrifugen fungera helt. Säljaren skrev inget särskilt i annonsen men vägrar nu svara. Vilken lag gäller och vad har du för rättigheter?",
+        options: [
+          {
+            label: "A: Konsumentköplagen gäller – säljaren måste laga den gratis!",
+            desc: "Du har alltid 3 års reklamationsrätt och omvänd bevisbörda i 2 år.",
+            apply: (state) => {
+              state.savings -= 1500; // Kostnad för reparation/ny begagnad
+              state.score += 5;
+              return {
+                heading: "Inte riktigt! Konsumentköplagen gäller inte här.",
+                text: "<strong>Konsumentköplagen</strong> gäller bara när en privatperson köper något av ett företag (näringsidkare). När två privatpersoner handlar med varandra gäller istället <strong>Köplagen</strong>, där skyddet är mycket svagare. Du fick bekosta en reparation på 1 500 kr själv.",
+                tone: "bad",
+                badges: ["-1 500 kr reparation", "+5 kunskapspoäng"]
+              };
+            }
+          },
+          {
+            label: "B: Köplagen gäller – svagare skydd vid köp mellan privatpersoner",
+            desc: "Du måste själv bevisa att felet fanns redan vid köpet (ursprungligt fel).",
+            apply: (state) => {
+              state.score += 25;
+              return {
+                heading: "Helt rätt! Du har koll på Köplagen.",
+                text: "Vid köp mellan två privatpersoner gäller <strong>Köplagen</strong> (inte Konsumentköplagen). Då har du inget starkt konsumentskydd och måste själv kunna bevisa att felet var ursprungligt. Eftersom du visste dina rättigheter hittade du en billig reservdel via ett forum och fixade den för nästan ingenting!",
+                tone: "good",
+                badges: ["0 kr extra kostnad", "+25 kunskapspoäng"]
+              };
+            }
+          },
+          {
+            label: "C: Ångerrätten enligt Distansavtalslagen ger dig pengarna tillbaka",
+            desc: "Eftersom ni hittade varandra på nätet har du 14 dagars ångerrätt.",
+            apply: (state) => {
+              state.savings -= 1500;
+              state.score += 5;
+              return {
+                heading: "Tyvärr inte! Distansavtalslagen gäller bara köp från företag.",
+                text: "Ångerrätt i 14 dagar (Distansavtalslagen) gäller bara när du handlar på distans av ett företag, inte av privatpersoner på Blocket – och dessutom har det gått 3 månader. Det är <strong>Köplagen</strong> som gäller mellan privatpersoner.",
+                tone: "warn",
+                badges: ["-1 500 kr reparation", "+5 kunskapspoäng"]
+              };
+            }
+          }
+        ]
+      },
+      {
+        id: "month2_consumer2",
+        badge: "Månad 2 av 3 • Konsumenträtt (Fall 2 av 2)",
+        bannerGradient: "from-[#0f766e] to-[#0e6073]",
+        title: "Den nya soffan från möbelkedjan spricker!",
+        story: "Samma månad går stommen i din nya soffa (som du köpte online från en stor möbelkedja för <strong>6 000 kr</strong>) sönder vid normal användning efter 3 månader. Butiken säger: <em>\"Tyvärr, du hade ingen garanti så det får du betala själv!\"</em> Hur agerar du?",
+        options: [
+          {
+            label: "A: Acceptera svaret – utan garanti har man inga rättigheter",
+            desc: "Du köper en ny soffa på kredit för 6 000 kr.",
+            apply: (state) => {
+              state.debt += 6500;
+              state.monthlyDebtCost += 300;
+              state.score += 0;
+              return {
+                heading: "Aj då! Garanti är frivilligt, men reklamationsrätt är lagstadgad!",
+                text: "Många blandar ihop garanti och reklamationsrätt. Enligt <strong>Konsumentköplagen</strong> har du alltid <strong>3 års reklamationsrätt</strong> på ursprungliga fel – oavsett om butiken erbjuder garanti eller inte!",
+                tone: "bad",
+                badges: ["+6 500 kr i onödig skuld", "0 kunskapspoäng"]
+              };
+            }
+          },
+          {
+            label: "B: Hänvisa till Konsumentköplagen (3 års reklamationsrätt & omvänd bevisbörda)",
+            desc: "Under de första 2 åren är det företaget som måste bevisa att du orsakat felet.",
+            apply: (state) => {
+              state.score += 25;
+              return {
+                heading: "Fullträff! Du kan dina konsumenträttigheter!",
+                text: "Enligt <strong>Konsumentköplagen</strong> har du 3 års reklamationsrätt. Dessutom gäller <strong>omvänd bevisbörda i 2 år</strong>: företaget måste bevisa att det är du som haft sönder soffan, annars räknas felet som ursprungligt och butiken måste laga eller byta ut soffan gratis! Du sparade 6 000 kr.",
+                tone: "good",
+                badges: ["Sparade 6 000 kr!", "+25 kunskapspoäng"]
+              };
+            }
+          }
+        ]
+      },
+      {
+        id: "month3_lifestyle",
+        badge: "Månad 3 av 3 • Livsstil & Långsiktigt sparande",
+        bannerGradient: "from-[#093a47] to-[#b45309]",
+        title: "Spontan weekendresa eller ekonomisk boost?",
+        story: "Det är månad 3! Dina vänner frågar om du vill hänga med på en spontan weekendresa till London nu i helgen för <strong>6 500 kr</strong> (flyg, hotell och fickpengar). Samtidigt ser du över dina abonnemang och ditt långsiktiga sparande. Vad väljer du?",
+        options: [
+          {
+            label: "A: Tacka nej till spontanresan – spara till den i budgeten istället!",
+            desc: "Du avstår denna gång, säger upp två oanvända streamingtjänster (+250 kr/mån) och låter sparandet växa.",
+            apply: (state) => {
+              state.budget.savings += 250;
+              state.score += 25;
+              return {
+                heading: "Stark självkontroll och långsiktigt tänk!",
+                text: "Genom att undvika impulskonsumtion och istället öronmärka pengar i din budget till framtida resor slipper du urholka din buffert. Dessutom ger dina uppsagda abonnemang <strong>3 000 kr extra per år</strong> som kan växa med ränta-på-ränta!",
+                tone: "good",
+                badges: ["+250 kr/mån i ökat sparande", "+25 kunskapspoäng"]
+              };
+            }
+          },
+          {
+            label: "B: Åk på resan och betala med sparkontot (6 500 kr)",
+            desc: "Man lever bara en gång! Du tar pengarna från ditt sparande om det räcker (annars på faktura).",
+            apply: (state) => {
+              if (state.savings >= 6500) {
+                state.savings -= 6500;
+                state.score += 15;
+                return {
+                  heading: "Kul resa – men din buffert krympte rejält!",
+                  text: "Eftersom du hade pengar på sparkontot slapp du ta lån, vilket är bra. Men en buffert är egentligen till för oförutsedda nödvändiga utgifter, inte spontanresor. Se till att bygga upp bufferten igen!",
+                  tone: "warn",
+                  badges: ["-6 500 kr på sparkonto", "+15 kunskapspoäng"]
+                };
+              } else {
+                state.debt += 7200;
+                state.monthlyDebtCost += 350;
+                state.score += 5;
+                return {
+                  heading: "Du hade inte råd på kontot – resan hamnade på kredit!",
+                  text: "Eftersom sparkontot inte räckte till 6 500 kr fick du ta resan på delbetalning/faktura med ränta. Att låna pengar till nöjen och konsumtion är en av de vanligaste vägarna in i överskuldsättning.",
+                  tone: "bad",
+                  badges: ["+7 200 kr i skuld", "+5 kunskapspoäng"]
+                };
+              }
+            }
+          },
+          {
+            label: "C: Åk på resan och ta allt på 'Köp nu, betala senare'-faktura",
+            desc: "Du behåller pengarna på kontot och skjuter upp betalningen.",
+            apply: (state) => {
+              state.debt += 7400;
+              state.monthlyDebtCost += 400;
+              state.score += 5;
+              return {
+                heading: "Se upp för 'Köp nu, betala senare'-fällan!",
+                text: "Uppskjutna betalningar och delbetalningar gör att konsumtionen känns gratis i stunden, men när fakturorna kommer nästa månad med ränta och avgifter blir resan betydligt dyrare än 6 500 kr.",
+                tone: "bad",
+                badges: ["+7 400 kr i skuld", "+5 kunskapspoäng"]
+              };
+            }
+          }
+        ]
+      }
+    ];
+
+    // ==================== HJÄLPFUNKTIONER ====================
+    function formatSEK(amount) {
+      return Math.round(amount).toLocaleString("sv-SE") + " kr";
+    }
+
+    function updateHUD() {
+      document.getElementById("hud-player-name").textContent = gameState.playerName;
+      document.getElementById("hud-savings").textContent = formatSEK(gameState.savings);
+      document.getElementById("hud-debt").textContent = formatSEK(gameState.debt);
+      document.getElementById("hud-score").textContent = `${gameState.score} / 100 p`;
+
+      const debtBadge = document.getElementById("hud-debt-badge");
+      const debtText = document.getElementById("hud-debt");
+      if (gameState.debt > 0) {
+        debtBadge.className = "bg-rose-100 border border-rose-300 px-3.5 py-1.5 rounded-2xl flex items-center gap-2 transition-colors";
+        debtText.className = "text-sm font-extrabold text-rose-800";
+      } else {
+        debtBadge.className = "bg-slate-100 border border-slate-200 px-3.5 py-1.5 rounded-2xl flex items-center gap-2 transition-colors";
+        debtText.className = "text-sm font-extrabold text-slate-700";
+      }
+    }
+
+    function showScreen(screenId) {
+      ["screen-start", "screen-budget", "screen-events", "screen-result"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(screenId).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ==================== STEG 0: STARTA SPELET ====================
+    function startGame() {
+      const input = document.getElementById("player-name-input");
+      const name = input.value.trim();
+      const errorEl = document.getElementById("name-error");
+
+      if (!name) {
+        errorEl.classList.remove("hidden");
+        input.focus();
+        return;
+      }
+      errorEl.classList.add("hidden");
+
+      gameState.playerName = name;
+      document.getElementById("hud-bar").classList.remove("hidden");
+      document.getElementById("hud-progress").style.width = "25%";
+      updateHUD();
+      updateBudget();
+      showScreen("screen-budget");
+    }
+
+    // ==================== STEG 1: BUDGETBYGGAREN ====================
+    function selectSavingsType(type) {
+      gameState.savingsType = type;
+      document.querySelectorAll(".savings-type-btn").forEach(btn => {
+        if (btn.dataset.type === type) {
+          btn.className = "savings-type-btn text-left p-3 rounded-2xl border-2 border-teal-600 bg-white shadow-sm cursor-pointer transition-all";
+        } else {
+          btn.className = "savings-type-btn text-left p-3 rounded-2xl border-2 border-slate-200 bg-white/70 hover:bg-white cursor-pointer transition-all";
+        }
+      });
+      updateBudget();
+    }
+
+    function setFixedChoice(field, value) {
+      gameState.budget[field] = value;
+      document.getElementById(`val-${field}`).textContent = formatSEK(value);
+
+      const group = document.getElementById(`group-${field}`);
+      if (group) {
+        group.querySelectorAll(".fixed-choice-btn").forEach(btn => {
+          const btnVal = parseInt(btn.dataset.val, 10);
+          if (btnVal === value) {
+            btn.className = "fixed-choice-btn p-2 rounded-xl border-2 border-[#0e6073] bg-[#e6f3f6] text-left cursor-pointer transition-all";
+          } else {
+            btn.className = "fixed-choice-btn p-2 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-white text-left cursor-pointer transition-all";
+          }
+        });
+      }
+      updateBudget();
+    }
+
+    function syncBudgetInput(field, source) {
+      const sliderEl = document.getElementById(`slider-${field}`);
+      const numEl = document.getElementById(`num-${field}`);
+      const min = parseInt(sliderEl.min, 10);
+      const max = parseInt(sliderEl.max, 10);
+
+      if (source === "slider") {
+        const val = parseInt(sliderEl.value, 10) || 0;
+        numEl.value = val;
+        gameState.budget[field] = val;
+      } else {
+        // Tillåt exakt inmatning i sifferrutan (t.ex. 5850)
+        let raw = parseInt(numEl.value, 10);
+        if (isNaN(raw)) raw = 0;
+        const clamped = Math.max(0, Math.min(max, raw));
+        sliderEl.value = Math.max(min, clamped);
+        gameState.budget[field] = clamped;
+      }
+      updateBudget();
+    }
+
+    function updateBudget() {
+      const el = FIXED_EL;
+      const insurance = gameState.budget.insurance;
+      const telecom = gameState.budget.telecom;
+      const transport = gameState.budget.transport;
+      const food = gameState.budget.food;
+      const clothes = gameState.budget.clothes;
+      const leisure = gameState.budget.leisure;
+      const savings = gameState.budget.savings;
+
+      const fixedTotal = FIXED_RENT + el + insurance + telecom + transport;
+      const variableTotal = food + clothes + leisure;
+      const grandTotal = fixedTotal + variableTotal + savings;
+      const remaining = TOTAL_INCOME - grandTotal;
+
+      document.getElementById("fixed-total-label").textContent = formatSEK(fixedTotal);
+      document.getElementById("variable-total-label").textContent = formatSEK(variableTotal);
+
+      // Uppdatera kvarvarande ruta
+      const remBox = document.getElementById("remaining-box");
+      const remAmount = document.getElementById("remaining-amount");
+      const remStatus = document.getElementById("remaining-status");
+      const lockBtn = document.getElementById("btn-lock-budget");
+
+      remAmount.textContent = formatSEK(remaining);
+
+      if (remaining === 0) {
+        remBox.className = "px-5 py-3.5 rounded-3xl border-2 transition-all bg-teal-50 border-teal-500 text-right";
+        remAmount.className = "text-2xl sm:text-3xl font-extrabold text-teal-900";
+        remStatus.className = "text-xs font-bold text-teal-700";
+        remStatus.textContent = "✓ Perfekt balanserat (0 kr kvar)!";
+        lockBtn.disabled = false;
+        lockBtn.className = "w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#0e6073] hover:bg-[#093a47] text-white font-extrabold text-base shadow-lg shadow-cyan-900/20 transition-all cursor-pointer";
+      } else if (remaining > 0) {
+        remBox.className = "px-5 py-3.5 rounded-3xl border-2 transition-all bg-[#fffbeb] border-[#f59e0b] text-right";
+        remAmount.className = "text-2xl sm:text-3xl font-extrabold text-[#b45309]";
+        remStatus.className = "text-xs font-bold text-[#b45309]";
+        remStatus.textContent = "Du har pengar kvar att fördela (lägg t.ex. på sparande)";
+        lockBtn.disabled = false;
+        lockBtn.className = "w-full sm:w-auto px-8 py-4 rounded-2xl bg-[#0e6073] hover:bg-[#093a47] text-white font-extrabold text-base shadow-lg shadow-cyan-900/20 transition-all cursor-pointer";
+      } else {
+        remBox.className = "px-5 py-3.5 rounded-3xl border-2 transition-all bg-rose-50 border-rose-500 text-right";
+        remAmount.className = "text-2xl sm:text-3xl font-extrabold text-rose-700";
+        remStatus.className = "text-xs font-bold text-rose-700";
+        remStatus.textContent = "⚠️ Minus i budgeten! Minska någon utgift.";
+        lockBtn.disabled = true;
+        lockBtn.className = "w-full sm:w-auto px-8 py-4 rounded-2xl bg-slate-300 text-slate-500 font-extrabold text-base cursor-not-allowed";
+      }
+
+      // Uppdatera visuell stapel
+      const base = Math.max(TOTAL_INCOME, grandTotal);
+      const pFixed = Math.round((fixedTotal / base) * 100);
+      const pVar = Math.round((variableTotal / base) * 100);
+      const pSave = Math.round((savings / base) * 100);
+
+      document.getElementById("bar-fixed").style.width = `${pFixed}%`;
+      document.getElementById("bar-variable").style.width = `${pVar}%`;
+      document.getElementById("bar-savings").style.width = `${pSave}%`;
+      document.getElementById("bar-summary-text").textContent = `Fasta: ${pFixed}% • Rörliga: ${pVar}% • Sparande: ${pSave}%`;
+
+      // Ekonomicoachens pedagogiska feedback
+      const coachBox = document.getElementById("coach-box");
+      const coachMsg = document.getElementById("coach-message");
+
+      if (remaining < 0) {
+        coachBox.className = "mb-6 rounded-3xl p-4 sm:p-5 border-2 bg-rose-50 border-rose-200 flex items-start gap-3.5 transition-all";
+        coachMsg.innerHTML = `Dina utgifter är <strong>${formatSEK(Math.abs(remaining))}</strong> högre än din lön efter skatt! Eftersom de fasta avtalen är svåra att ändra snabbt behöver du justera de <strong>rörliga kostnaderna</strong> eller sparandet.`;
+      } else if (food < 2500) {
+        coachBox.className = "mb-6 rounded-3xl p-4 sm:p-5 border-2 bg-amber-50 border-amber-300 flex items-start gap-3.5 transition-all";
+        coachMsg.innerHTML = `<strong>Är matbudgeten realistisk?</strong> ${formatSEK(food)}/mån är väldigt lågt. Enligt Konsumentverkets beräkningar ("Koll på pengarna") behöver en 20-åring cirka <strong>3 200–3 800 kr/mån</strong> för mat och hygien.`;
+      } else if (savings < 1500) {
+        coachBox.className = "mb-6 rounded-3xl p-4 sm:p-5 border-2 bg-amber-50 border-amber-300 flex items-start gap-3.5 transition-all";
+        coachMsg.innerHTML = `<strong>Tips om sparande:</strong> Du sparar bara ${formatSEK(savings)}/mån. Försök att spara minst 10 % av lönen (ca 2 080 kr) för att bygga en trygg <strong>buffert</strong> mot oväntade utgifter!`;
+      } else if (gameState.savingsType === "hogrisk" && savings > 3000) {
+        coachBox.className = "mb-6 rounded-3xl p-4 sm:p-5 border-2 bg-[#e6f3f6] border-[#b8dce4] flex items-start gap-3.5 transition-all";
+        coachMsg.innerHTML = `<strong>Tänk på risken:</strong> Du har valt krypto/enskilda aktier (mycket hög risk). En buffert för oväntade utgifter bör alltid ligga på ett tryggt <strong>sparkonto med ränta</strong>, medan långsiktigt sparande passar bra i breda fonder.`;
+      } else {
+        coachBox.className = "mb-6 rounded-3xl p-4 sm:p-5 border-2 bg-teal-50/80 border-teal-200 flex items-start gap-3.5 transition-all";
+        coachMsg.innerHTML = `<strong>Snyggt jobbat!</strong> Din budget ser välbalanserad och realistisk ut utifrån dina fasta avtal och Konsumentverkets riktvärden, med ett månadssparande på <strong>${formatSEK(savings)}</strong>.`;
+      }
+    }
+
+    function lockBudgetAndStartEvents() {
+      const b = gameState.budget;
+      const total = b.rent + b.el + b.insurance + b.telecom + b.transport + b.food + b.clothes + b.leisure + b.savings;
+      const remaining = TOTAL_INCOME - total;
+
+      if (remaining < 0) return;
+
+      // Om det finns pengar kvar ofördelat läggs de automatiskt på sparande
+      if (remaining > 0) {
+        gameState.budget.savings += remaining;
+      }
+
+      // Räkna ut poäng för budgeten
+      let budgetScore = 15;
+      if (gameState.budget.insurance >= 100) budgetScore += 5;
+      if (gameState.budget.food >= 2800) budgetScore += 5;
+      if (gameState.budget.savings >= 2000) budgetScore += 5;
+      // Max 30 poäng från budgetdelen (övriga 70 poäng kommer från händelsekorten)
+      gameState.score = Math.min(25, budgetScore);
+
+      gameState.currentEventIndex = 0;
+      renderEvent();
+      showScreen("screen-events");
+    }
+
+    // ==================== STEG 2: HÄNDELSEKORT ====================
+    function renderEvent() {
+      const idx = gameState.currentEventIndex;
+      const ev = eventsData[idx];
+
+      // Uppdatera progress bar (45% -> 65% -> 85%)
+      const progressPct = 40 + idx * 15;
+      document.getElementById("hud-progress").style.width = `${progressPct}%`;
+
+      // Varje ny månad (index 0, 1, 3) ger månadens sparande minus eventuella lånekostnader
+      if (idx === 0 || idx === 1 || idx === 3) {
+        const netMonthlySave = Math.max(0, gameState.budget.savings - gameState.monthlyDebtCost);
+        // Lägg till avkastning/ränta beroende på sparform
+        let interestBonus = 0;
+        if (gameState.savingsType === "sparkonto") interestBonus = Math.round(gameState.savings * 0.0025);
+        if (gameState.savingsType === "fonder") interestBonus = Math.round(gameState.savings * 0.006);
+        if (gameState.savingsType === "hogrisk") interestBonus = Math.round(gameState.savings * (Math.random() > 0.4 ? 0.015 : -0.02));
+
+        gameState.savings = Math.max(0, gameState.savings + netMonthlySave + interestBonus);
+        updateHUD();
+      }
+
+      const banner = document.getElementById("event-banner");
+      banner.className = `bg-gradient-to-r ${ev.bannerGradient} p-6 sm:p-8 text-white`;
+
+      document.getElementById("event-step-badge").textContent = ev.badge;
+      const effectiveSave = Math.max(0, gameState.budget.savings - gameState.monthlyDebtCost);
+      document.getElementById("event-monthly-surplus").textContent =
+        gameState.monthlyDebtCost > 0
+          ? `Månadssparande: ${formatSEK(effectiveSave)} (-${formatSEK(gameState.monthlyDebtCost)} lånekostnad)`
+          : `Ditt månadssparande: ${formatSEK(effectiveSave)}/mån`;
+
+      document.getElementById("event-title").textContent = ev.title;
+      document.getElementById("event-story").innerHTML = ev.story;
+
+      // Dölj feedback och rendera valknappar
+      document.getElementById("event-feedback").classList.add("hidden");
+      const optionsContainer = document.getElementById("event-options");
+      optionsContainer.innerHTML = "";
+
+      ev.options.forEach((opt, optIndex) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-card w-full text-left p-5 rounded-3xl border-2 border-slate-200 hover:border-[#0e6073] bg-slate-50/70 hover:bg-[#e6f3f6]/50 transition-all cursor-pointer group";
+        btn.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="text-base font-extrabold text-slate-900 group-hover:text-[#093a47]">${opt.label}</div>
+              <div class="text-sm text-slate-600 mt-1">${opt.desc}</div>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-white border border-slate-200 group-hover:bg-[#0e6073] group-hover:text-white flex items-center justify-center font-bold text-sm shrink-0 transition-colors">
+              →
+            </span>
+          </div>
+        `;
+        btn.onclick = () => handleOptionSelect(optIndex);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function handleOptionSelect(optIndex) {
+      const ev = eventsData[gameState.currentEventIndex];
+      const chosenOption = ev.options[optIndex];
+
+      // Inaktivera alla alternativknappar och markera valt
+      const cards = document.querySelectorAll(".option-card");
+      cards.forEach((card, i) => {
+        card.disabled = true;
+        card.classList.remove("cursor-pointer", "hover:border-[#0e6073]", "hover:bg-[#e6f3f6]/50");
+        if (i === optIndex) {
+          card.className = "option-card w-full text-left p-5 rounded-3xl border-2 border-[#0e6073] bg-[#e6f3f6] shadow-sm";
+        } else {
+          card.className = "option-card w-full text-left p-5 rounded-3xl border-2 border-slate-100 bg-slate-50 opacity-50";
+        }
+      });
+
+      // Kör konsekvensen
+      const outcome = chosenOption.apply(gameState);
+      gameState.score = Math.min(100, gameState.score);
+      updateHUD();
+
+      // Spara i historik för slutskärmen
+      gameState.decisions.push({
+        title: ev.title,
+        choice: chosenOption.label,
+        tone: outcome.tone
+      });
+
+      // Visa feedbackrutan
+      const fbBox = document.getElementById("event-feedback");
+      const fbIcon = document.getElementById("feedback-icon");
+      const fbHeading = document.getElementById("feedback-heading");
+      const fbText = document.getElementById("feedback-text");
+      const fbImpact = document.getElementById("feedback-impact");
+
+      if (outcome.tone === "good") {
+        fbBox.className = "rounded-3xl p-5 sm:p-6 border-2 bg-teal-50 border-teal-300 text-teal-950 animate-enter";
+        fbIcon.textContent = "🌟";
+      } else if (outcome.tone === "warn") {
+        fbBox.className = "rounded-3xl p-5 sm:p-6 border-2 bg-amber-50 border-amber-300 text-amber-950 animate-enter";
+        fbIcon.textContent = "⚠️";
+      } else {
+        fbBox.className = "rounded-3xl p-5 sm:p-6 border-2 bg-rose-50 border-rose-300 text-rose-950 animate-enter";
+        fbIcon.textContent = "🚨";
+      }
+
+      fbHeading.textContent = outcome.heading;
+      fbText.innerHTML = outcome.text;
+
+      fbImpact.innerHTML = outcome.badges
+        .map(b => `<span class="px-3 py-1 rounded-full bg-white/90 border border-black/10 text-xs font-extrabold">${b}</span>`)
+        .join("");
+
+      const nextBtn = document.getElementById("btn-next-event");
+      if (gameState.currentEventIndex < eventsData.length - 1) {
+        nextBtn.textContent = "Nästa händelse →";
+      } else {
+        nextBtn.textContent = "Se ditt slutresultat & diplom 🏆";
+      }
+
+      fbBox.classList.remove("hidden");
+    }
+
+    function nextEventStep() {
+      if (gameState.currentEventIndex < eventsData.length - 1) {
+        gameState.currentEventIndex++;
+        renderEvent();
+      } else {
+        renderFinalResult();
+        showScreen("screen-result");
+      }
+    }
+
+    // ==================== STEG 3: SLUTRESULTAT & DIPLOM ====================
+    function renderFinalResult() {
+      document.getElementById("hud-progress").style.width = "100%";
+
+      // Profiltitel och kunskapsnivå
+      let profileTitle = "Trygg ekonomisk planerare";
+      let levelLabel = "Nivå C – Goda kunskaper";
+
+      if (gameState.score >= 85 && gameState.debt === 0) {
+        profileTitle = "🏆 Ekonomiskt proffs & Konsumenthjälte";
+        levelLabel = "Nivå A – Mycket goda kunskaper";
+      } else if (gameState.score >= 60) {
+        profileTitle = "🌟 Medveten hushållsekonom";
+        levelLabel = "Nivå C – Goda kunskaper";
+      } else {
+        profileTitle = "📚 Lärling i privatekonomi";
+        levelLabel = "Nivå E – Godtagbara kunskaper";
+      }
+
+      document.getElementById("result-profile-title").textContent = profileTitle;
+      document.getElementById("result-player-subtitle").textContent = `Elev: ${gameState.playerName} • Samhällskunskap 1a1`;
+      document.getElementById("result-score-big").textContent = `${gameState.score} / 100 p`;
+      document.getElementById("result-level-label").textContent = levelLabel;
+
+      // Siffror
+      document.getElementById("res-savings").textContent = formatSEK(gameState.savings);
+      const diff = gameState.savings - 15000;
+      document.getElementById("res-savings-diff").textContent =
+        diff >= 0
+          ? `+${formatSEK(diff)} jämfört med startkapitalet (15 000 kr)`
+          : `${formatSEK(diff)} jämfört med startkapitalet (15 000 kr)`;
+
+      document.getElementById("res-debt").textContent = formatSEK(gameState.debt);
+      document.getElementById("res-debt-note").textContent =
+        gameState.debt > 0
+          ? `Månadskostnad för krediter: ${formatSEK(gameState.monthlyDebtCost)}/mån`
+          : "Helt skuldfri – inga dyra räntor!";
+
+      const savingsNames = {
+        sparkonto: "Sparkonto med ränta (Låg risk)",
+        fonder: "Globala indexfonder (Medelrisk)",
+        hogrisk: "Krypto / Enskild aktie (Hög risk)"
+      };
+      document.getElementById("res-savings-type").textContent = savingsNames[gameState.savingsType];
+      document.getElementById("res-monthly-save").textContent = `Månadssparande i budget: ${formatSEK(gameState.budget.savings)}/mån`;
+
+      // Budgetlista
+      const b = gameState.budget;
+      const rows = [
+        ["Hyra (fast)", b.rent],
+        ["Hushållsel (fast)", b.el],
+        ["Hemförsäkring (fast)", b.insurance],
+        ["Bredband & Mobil (fast)", b.telecom],
+        ["Kollektivtrafik / Resor (fast)", b.transport],
+        ["Mat & dagligvaror (rörlig)", b.food],
+        ["Kläder & hygien (rörlig)", b.clothes],
+        ["Nöje & fritid (rörlig)", b.leisure],
+        ["Månadssparande", b.savings]
+      ];
+
+      document.getElementById("res-budget-list").innerHTML = rows
+        .map(([label, val]) => `
+          <div class="flex justify-between items-center py-1.5 border-b border-slate-200/70 last:border-none">
+            <span class="text-slate-700">${label}</span>
+            <span class="font-extrabold text-slate-900">${formatSEK(val)}</span>
+          </div>
+        `)
+        .join("");
+
+      // Beslutslista
+      document.getElementById("res-decisions-list").innerHTML = gameState.decisions
+        .map(d => {
+          const dot = d.tone === "good" ? "🟢" : d.tone === "warn" ? "🟡" : "🔴";
+          return `
+            <div class="bg-white p-3 rounded-2xl border border-slate-200">
+              <div class="text-xs font-extrabold text-slate-500">${dot} ${d.title}</div>
+              <div class="text-sm font-bold text-slate-800 mt-0.5">${d.choice}</div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function resetGame() {
+      gameState.savings = 15000;
+      gameState.debt = 0;
+      gameState.monthlyDebtCost = 0;
+      gameState.score = 0;
+      gameState.decisions = [];
+      gameState.currentEventIndex = 0;
+
+      // Återställ fasta avtalsval
+      setFixedChoice("insurance", 150);
+      setFixedChoice("telecom", 450);
+      setFixedChoice("transport", 600);
+
+      // Återställ sliders och exakta sifferfält
+      const defaults = { food: 0, clothes: 0, leisure: 0, savings: 5750 };
+      Object.entries(defaults).forEach(([key, val]) => {
+        document.getElementById(`slider-${key}`).value = val;
+        document.getElementById(`num-${key}`).value = val;
+        gameState.budget[key] = val;
+      });
+      selectSavingsType("sparkonto");
+
+      document.getElementById("hud-bar").classList.add("hidden");
+      showScreen("screen-start");
+    }
+  </script>
+</body>
+</html>
